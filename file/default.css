@@ -1,0 +1,257 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('../img.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-size: 14px;
+  font-family: sans-serif;
+  color: white;
+  overflow: auto;
+}
+a {
+  color: white;
+  font-size: 14px;
+}
+#main {
+  width: 100%;
+}
+#wrap {
+  position: relative;
+  margin: 0 auto;
+  width: 1100px;
+  height: 680px;
+  margin-top: 10px;
+}
+#wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.12), transparent 55%);
+  pointer-events: none;
+}
+#wrap .decorative-gallery,
+#wrap .decorative-row {
+  position: absolute;
+  left: 120px;
+  right: 70px;
+  top: 420px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+  z-index: 2;
+}
+#text {
+  width: 272px;
+  height: 560px;
+  left: 188px;
+  top: 80px;
+  position: absolute;
+  transform: translateY(clamp(12px, 2vh, 28px));
+}
+#code {
+  display: none;
+  color: rgb(196, 255, 255);
+  font-size: 16px;
+  margin-top: 62px;
+  line-height: 25px;
+  font-size: larger;
+  font-weight: bolder;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+#clock-box {
+  position: absolute;
+  left: 60px;
+  top: 550px;
+  font-size: 28px;
+  display: none;
+}
+#clock-box a {
+  font-size: 28px;
+  text-decoration: none;
+}
+#clock {
+  margin-left: 48px;
+}
+#clock .digit {
+  font-size: 64px;
+}
+#canvas {
+  margin: 0 auto;
+  width: 1100px;
+  height: 680px;
+}
+#error {
+  margin: 0 auto;
+  text-align: center;
+  margin-top: 60px;
+  display: none;
+}
+.hand {
+  cursor: pointer;
+}
+.say {
+  margin-left: 5px;
+}
+.space {
+  margin-right: 150px;
+}
+
+#message-box{
+  position: absolute;
+  margin-top:450px;
+  font-size: 25px;
+  font-family: monospace;
+
+}
+
+.decorative-image {
+  --rot: 0deg;
+  --scale: 1;
+  transform: rotate(var(--rot)) scale(var(--scale));
+  transform-origin: center;
+  transition: transform 900ms ease-in-out, filter 900ms ease-in-out;
+  animation: decorative-sway 6s ease-in-out infinite,
+             decorative-float 8s ease-in-out infinite;
+  width: clamp(90px, 17vw, 150px);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  filter: drop-shadow(0 0 8px rgba(255, 220, 230, 0.28));
+}
+
+.rot-10 {
+  --rot: 10deg;
+}
+
+.rot--15 {
+  --rot: -15deg;
+}
+
+.rot-25 {
+  --rot: 25deg;
+}
+
+.rot-12 {
+  --rot: 12deg;
+}
+
+.rot--10 {
+  --rot: -10deg;
+}
+
+.rot--20 {
+  --rot: -20deg;
+}
+
+.rot-6 {
+  --rot: 6deg;
+}
+
+.scale-95 {
+  --scale: 0.95;
+}
+
+.scale-105 {
+  --scale: 1.05;
+}
+
+.scale-100 {
+  --scale: 1;
+}
+
+.delay-1 {
+  animation-delay: 0s, 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.1s, 0.6s;
+}
+
+.delay-3 {
+  animation-delay: 0.2s, 1s;
+}
+
+.delay-4 {
+  animation-delay: 0.3s, 1.4s;
+}
+
+.delay-5 {
+  animation-delay: 0.4s, 1.8s;
+}
+
+.delay-6 {
+  animation-delay: 0.5s, 2.2s;
+}
+
+.delay-7 {
+  animation-delay: 0.6s, 2.6s;
+}
+
+.decorative-gallery .decorative-image:nth-child(1) {
+  translate: -6px -8px;
+}
+
+.decorative-gallery .decorative-image:nth-child(2) {
+  translate: 8px -4px;
+}
+
+.decorative-gallery .decorative-image:nth-child(3) {
+  translate: 10px 6px;
+}
+
+.decorative-gallery .decorative-image:nth-child(4) {
+  translate: -12px 10px;
+}
+
+.decorative-gallery .decorative-image:nth-child(5) {
+  translate: 14px -6px;
+}
+
+.decorative-gallery .decorative-image:nth-child(6) {
+  translate: -10px 4px;
+}
+
+.decorative-gallery .decorative-image:nth-child(7) {
+  translate: 6px 12px;
+}
+
+@keyframes decorative-sway {
+  0%,
+  100% {
+    transform: rotate(var(--rot)) scale(var(--scale));
+  }
+  50% {
+    transform: rotate(calc(var(--rot) + 6deg)) scale(calc(var(--scale) + 0.03));
+  }
+}
+
+@keyframes decorative-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@media (max-width: 768px) {
+  #wrap {
+    width: 100%;
+  }
+
+  #wrap .decorative-gallery {
+    left: 7%;
+    right: 7%;
+    top: 58%;
+    gap: 10px 12px;
+  }
+
+  #text {
+    left: 12%;
+  }
+}
